@@ -1,0 +1,16 @@
+    .main-content { flex-grow: 1; padding: 30px; display: flex; justify-content: center; align-items: flex-start; }
+    .bill-detail-container { width: 100%; max-width: 600px; background-color: var(--card-background); padding: 30px; border-radius: 12px; box-shadow: var(--shadow-light); }
+    .bill-detail-header { text-align: center; border-bottom: 2px solid var(--primary-color); padding-bottom: 15px; margin-bottom: 20px; }
+    .bill-detail-header h1 { color: var(--primary-color); font-size: 28px; margin: 0; }
+    .bill-detail-header p { color: #666; font-size: 14px; margin: 5px 0 0; }
+    .bill-info { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .bill-info-row { display: flex; justify-content: space-between; font-size: 16px; }
+    .bill-info-row span:first-child { font-weight: 600; color: #555; }
+    .bill-items-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .bill-items-table th, .bill-items-table td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; }
+    .bill-items-table th { background-color: var(--background-color); color: var(--primary-color); font-weight: 600; padding: 12px 10px; }
+    .bill-items-table .item-total { text-align: right; }
+    .bill-summary { margin-top: 20px; border-top: 1px solid #ddd; padding-top: 20px; }
+    .bill-summary p { display: flex; justify-content: space-between; margin: 5px 0; font-size: 16px; }
+    .bill-summary p.total { font-size: 20px; font-weight: 700; color: var(--primary-color); border-top: 1px solid #ccc; padding-top: 10px; margin-top: 10px;}
+    #message { color: #888; text-align: center; margin-top: 40px; }

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Kho - PHẦN MỀM QUẢN LÝ QUÁN BI-A 99BILLARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quanly_kho.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <div id="header-placeholder"></div>
+
+        <div class="content-wrapper">
+            <main class="main-panel">
+                <div class="panel-header">
+                    <h2>Quản lý Kho / Thực đơn</h2>
+                    <div id="main-actions" style="display: flex; gap: 10px;">
+                        <button id="add-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Thêm Mới</button>
+                        <button id="stock-in-btn" class="btn btn-success"><i class="fa-solid fa-truck-ramp-box"></i> Nhập Kho</button>
+                        <button id="toggle-history-btn" class="btn btn-history"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử</button>
+                    </div>
+                </div>
+
+                <div class="tab-nav">
+                    <button class="tab-btn active" data-tab="items-tab"><i class="fa-solid fa-utensils"></i> Thành phẩm (Menu)</button>
+                    <button class="tab-btn" data-tab="materials-tab"><i class="fa-solid fa-boxes-stacked"></i> Nguyên vật liệu</button>
+                    <button class="tab-btn" data-tab="history-tab"><i class="fa-solid fa-file-invoice"></i> Lịch sử nhập kho</button>
+                </div>
+
+                <div id="items-tab" class="tab-content active">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="items-search" placeholder="Tìm kiếm theo tên mặt hàng...">
+                    </div>
+                    <div style="flex-grow: 1; overflow-y: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Hình ảnh</th>
+                                    <th>Tên mặt hàng</th>
+                                    <th>Giá bán</th>
+                                    <th>Tồn kho (Có thể làm)</th>
+                                    <th>Loại</th>
+                                    <th class="actions-header">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="items-pagination"></div>
+                </div>
+
+                <div id="materials-tab" class="tab-content">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="materials-search" placeholder="Tìm kiếm theo tên nguyên vật liệu...">
+                    </div>
+                    <div style="flex-grow: 1; overflow-y: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tên Nguyên vật liệu</th>
+                                    <th>Đơn vị tính</th>
+                                    <th>Giá vốn/Đơn vị</th>
+                                    <th>Tồn kho</th>
+                                    <th class="actions-header">Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="materials-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="materials-pagination"></div>
+                </div>
+
+                <div id="history-tab" class="tab-content">
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="history-search" placeholder="Tìm kiếm theo tên nguyên vật liệu...">
+                    </div>
+                    <div style="flex-grow: 1; overflow-y: auto;">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ngày nhập</th>
+                                    <th>Tên nguyên vật liệu</th>
+                                    <th>Số lượng</th>
+                                    <th>Giá vốn</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stock-in-history-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div class="pagination-container" id="history-pagination"></div>
+                </div>
+            </main>
+
+            <aside id="history-panel" class="history-panel">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử thao tác</h3>
+                <ul class="history-list" id="history-list-body"></ul>
+            </aside>
+        </div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+
+    <div id="message-box" class="message-box"></div>
+
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Thêm Sản Phẩm Mới</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="item-form">
+                <input type="hidden" id="item-id">
+                <div class="form-group">
+                    <label for="modal-item-name">Tên sản phẩm</label>
+                    <input type="text" id="modal-item-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="modal-item-price">Giá bán (VNĐ)</label>
+                    <input type="number" id="modal-item-price" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="modal-item-image">URL Hình ảnh</label>
+                    <input type="text" id="modal-item-image">
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="modal-item-is-composed" style="width: auto; height: 18px;">
+                        <b>Đây là món chế biến từ Nguyên vật liệu</b>
+                    </label>
+                </div>
+                <div id="recipe-section" style="display: none; background-color: #f9f9f9; padding: 15px; border-radius: 8px;">
+                    <h4>Công thức định lượng</h4>
+                    <div style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 10px;">
+                        <div style="flex-grow: 1;">
+                            <label>Chọn Nguyên vật liệu</label>
+                            <select id="recipe-material-select"></select>
+                        </div>
+                        <div style="width: 120px;">
+                            <label>Số lượng</label>
+                            <input type="number" id="recipe-amount-input" min="0" step="any">
+                        </div>
+                        <button type="button" id="add-to-recipe-btn" class="btn btn-primary" style="padding: 10px 15px;">Thêm</button>
+                    </div>
+                    <ul id="recipe-list" style="list-style: none; padding: 0; max-height: 150px; overflow-y: auto;"></ul>
+                </div>
+                <button type="submit" class="btn-save" id="modal-save-btn">Lưu</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="material-modal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="material-modal-title">Thêm Nguyên vật liệu</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="material-form">
+                <input type="hidden" id="material-id">
+                <div class="form-group">
+                    <label for="material-name">Tên Nguyên vật liệu</label>
+                    <input type="text" id="material-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="material-unit">Đơn vị tính (ví dụ: quả, gram, ml...)</label>
+                    <input type="text" id="material-unit" required>
+                </div>
+                <button type="submit" class="btn-save" id="material-save-btn">Lưu</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="stock-in-modal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="stock-in-modal-title">Phiếu Nhập Kho</h3>
+                <span class="close-btn">&times;</span>
+            </div>
+            <form id="stock-in-form">
+                <input type="hidden" id="stock-in-history-id">
+                <div class="form-group">
+                    <label>Loại hàng nhập kho</label>
+                    <div class="stock-in-type-selector">
+                        <button type="button" data-type="material" class="active">Nguyên vật liệu</button>
+                        <button type="button" data-type="item">Hàng bán sẵn</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="stock-in-product-select">Chọn sản phẩm</label>
+                    <select id="stock-in-product-select" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="stock-in-quantity">Số lượng nhập</label>
+                    <input type="number" id="stock-in-quantity" required min="1">
+                </div>
+                <div class="form-group">
+                    <label for="stock-in-cost">Giá vốn / đơn vị (VNĐ)</label>
+                    <input type="number" id="stock-in-cost" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="stock-in-source">Nguồn quỹ thanh toán</label>
+                    <select id="stock-in-source" required>
+                        <option value="">-- Chọn nguồn quỹ --</option>
+                        <option value="Tiền mặt">Tiền mặt</option>
+                        <option value="Ngân hàng">Ngân hàng</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-save" id="stock-in-save-btn">Xác nhận Nhập Kho</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../data-service.js"></script>
+    <script src="../layout.js"></script>
+    <script src="quanly_kho-logic.js" defer></script>
+</body>
+
+</html>

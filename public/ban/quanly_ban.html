@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý bàn - PHẦN MỀM QUẢN LÝ QUÁN BI-A 99BILLARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="quanly_ban.css">
+   
+</head>
+<body>  
+    <div class="app-container">
+       <div id="header-placeholder"></div>
+
+        <div class="content-wrapper">
+            <main class="main-content">
+                <div class="main-panel">
+    <div class="panel-top-section">
+        <div class="tab-nav">
+            <button class="tab-btn active" data-tab="table-tab"><i class="fa-solid fa-table"></i> Bàn / Phòng</button>
+            <button class="tab-btn" data-tab="menu-tab"><i class="fa-solid fa-utensils"></i> Thực đơn</button>
+            <button class="tab-btn" data-tab="saved-bills-tab"><i class="fa-solid fa-receipt"></i> Hóa đơn đã lưu</button>
+        </div>
+
+        <div class="quick-dashboard">
+            <div class="dashboard-card">
+                <div class="icon total"><i class="fa-solid fa-table-tennis-paddle-ball"></i></div>
+                <div class="info">
+                    <h4 id="db-total-tables">0</h4>
+                    <p>Tổng số bàn</p>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="icon playing"><i class="fa-solid fa-person-running"></i></div>
+                <div class="info">
+                    <h4 id="db-playing-tables">0</h4>
+                    <p>Đang chơi</p>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="icon empty"><i class="fa-solid fa-check"></i></div>
+                <div class="info">
+                    <h4 id="db-empty-tables">0</h4>
+                    <p>Còn trống</p>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <div class="icon reserved"><i class="fa-solid fa-calendar-check"></i></div>
+                <div class="info">
+                    <h4 id="db-reserved-tables">0</h4>
+                    <p>Đã đặt</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                    <div id="table-tab" class="tab-content active">
+                        <div class="table-area">
+                            <div class="table-management-header">
+                                <div>
+                                    <h2>Quản lý Bàn</h2>
+                                    <p style="margin-bottom: 0;">Chọn một bàn để xem và quản lý hóa đơn.</p>
+                                </div>
+                                <button id="add-new-table-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Thêm Bàn Mới</button>
+                            </div>
+                            
+                            <div id="zone-tabs-container" style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+                         </div>
+                            <div class="table-grid" id="table-grid"></div>
+                        </div>
+                    </div>
+
+                    <div id="menu-tab" class="tab-content">
+                        <div class="menu-area">
+                            <h2>Thực đơn</h2>
+                            <p>Chọn món để thêm vào hóa đơn của bàn đã chọn.</p>
+                            <hr>
+                            <div class="menu-grid" id="menu-grid"></div>
+                        </div>
+                    </div>
+
+                    <div id="saved-bills-tab" class="tab-content">
+                         <div class="saved-bills-area">
+                            <h2>Hóa đơn đã lưu</h2>
+                            <p>Đây là danh sách các hóa đơn đã được thanh toán và lưu lại.</p>
+                             
+                            <div class="bill-filters" style="display: flex; gap: 15px; margin: 20px 0; align-items: center; flex-wrap: wrap;">
+                                <input type="text" id="bill-search-input" placeholder="Tìm theo mã HĐ hoặc tên bàn..." style="flex-grow: 1; padding: 8px; border-radius: 6px; border: 1px solid #ccc; min-width: 250px;">
+                                <select id="bill-sort-select" style="padding: 8px; border-radius: 6px; border: 1px solid #ccc;">
+                                    <option value="newest">Sắp xếp: Mới nhất</option>
+                                    <option value="oldest">Sắp xếp: Cũ nhất</option>
+                                    <option value="total-desc">Tổng tiền: Cao nhất</option>
+                                    <option value="total-asc">Tổng tiền: Thấp nhất</option>
+                                </select>
+                            </div>
+                            <hr style="margin-top: 0;">
+                            <ul id="saved-bills-list" class="saved-bills-list" style="list-style: none; padding: 0;"></ul>
+                            <div id="saved-bills-pagination" class="pagination-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="bill-sidebar" class="bill-sidebar">
+                    <div id="bill-header" class="bill-header">
+                        <h3>Vui lòng chọn bàn</h3>
+                    </div>
+                    <div class="bill-details" id="bill-details-content"></div>
+                </div>
+            </main>
+        </div>
+        
+        <div id="table-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 id="table-modal-title">Thêm Bàn Mới</h4>
+                    <span class="modal-close">&times;</span>
+                </div>
+                <form id="table-form">
+                    <input type="hidden" id="table-id-input">
+                    <div class="form-group">
+                        <label for="table-name-input">Tên bàn</label>
+                        <input type="text" id="table-name-input" required placeholder="Ví dụ: Bàn 7">
+                    </div>
+                    <div class="form-group">
+                        <label for="table-price-list-select">Loại bàn (Bảng giá)</label>
+                        <select id="table-price-list-select" required></select>
+                    </div>
+                    <div class="form-group">
+    <label for="table-zone-select">Khu vực / Tầng</label>
+    <select id="table-zone-select" required>
+        </select>
+</div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-table-modal-btn">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Lưu</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="transfer-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4>Chuyển bàn <span id="current-table-transfer"></span></h4>
+                    <span class="modal-close">&times;</span>
+                </div>
+                <p>Chọn một bàn trống để chuyển khách.</p>
+                <div id="free-tables-list" class="modal-table-list"></div>
+            </div>
+        </div>
+
+        <div id="adjustment-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4 id="adjustment-modal-title">Thêm Giảm Trừ / Phụ Thu</h4>
+            <span class="modal-close">&times;</span>
+        </div>
+        <form id="adjustment-form-modal">
+            <div class="form-group">
+                <label>Loại</label>
+                <div style="display: flex; gap: 20px;">
+                    <label><input type="radio" name="adj_type" value="discount" checked> Giảm Trừ</label>
+                    <label><input type="radio" name="adj_type" value="surcharge"> Phụ Thu</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Áp dụng cho</label>
+                <div style="display: flex; gap: 20px;">
+                    <label><input type="radio" name="adj_apply_to" value="playingCost" checked> Chỉ tiền giờ</label>
+                    <label><input type="radio" name="adj_apply_to" value="total"> Toàn bộ hóa đơn</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Hình thức</label>
+                <div style="display: flex; gap: 20px;">
+                    <label><input type="radio" name="adj_method" value="fixed" checked> Số tiền (VNĐ)</label>
+                    <label><input type="radio" name="adj_method" value="percentage"> Phần trăm (%)</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="adj-value-input">Giá trị</label>
+                <input type="number" id="adj-value-input" required placeholder="Nhập số tiền hoặc %">
+            </div>
+            <div class="form-group">
+                <label for="adj-description-input">Nội dung (Lý do)</label>
+                <input type="text" id="adj-description-input" required placeholder="Ví dụ: Voucher, Phụ thu lễ...">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="cancel-adjustment-modal-btn">Hủy</button>
+                <button type="submit" class="btn btn-primary">Áp dụng</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+        <div id="message-box" class="message-box"></div>
+
+        <div id="footer-placeholder"></div>
+    </div>
+    <div id="customer-selection-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4>Chọn Khách Hàng cho Bàn</h4>
+           <span class="modal-close js-close-customer-modal">&times;</span>
+        </div>
+        <div class="form-group">
+            <input type="text" id="customer-search-modal-input" placeholder="Tìm theo tên hoặc SĐT..." style="width: 100%; padding: 10px;">
+        </div>
+        <div id="customer-selection-list" style="max-height: 300px; overflow-y: auto; border-top: 1px solid #eee; margin-top: 15px;">
+            </div>
+    </div>
+</div>
+    <iframe id="print-frame" style="display: none;"></iframe>
+
+    <div id="payment-success-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 10001; justify-content: center; align-items: center; color: white; text-align: center;">
+        <div style="background-color: #28a745; padding: 40px 60px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.3);">
+            <i class="fa-solid fa-circle-check" style="font-size: 80px; margin-bottom: 20px;"></i>
+            <h2 style="margin: 0; font-size: 28px; font-weight: 600;">Thanh toán hoàn tất!</h2>
+            <p style="font-size: 16px; opacity: 0.9;">Hóa đơn đang được in...</p>
+        </div>
+    </div>
+    <div id="zone-management-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h4>Quản lý Khu vực / Tầng</h4>
+            <span class="modal-close">&times;</span>
+        </div>
+
+        <form id="zone-form">
+            <input type="hidden" id="zone-edit-index-input"> <div class="form-group" style="display: flex; gap: 10px; align-items: flex-end;">
+                <div style="flex-grow: 1;">
+                    <label for="zone-name-input">Tên khu vực</label>
+                    <input type="text" id="zone-name-input" placeholder="Ví dụ: Sân Thượng" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Lưu</button>
+            </div>
+        </form>
+
+        <hr>
+
+        <h4>Các khu vực hiện có:</h4>
+        <div id="existing-zones-list" style="max-height: 250px; overflow-y: auto;">
+            </div>
+
+        <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="close-zone-modal-btn">Đóng</button>
+        </div>
+    </div>
+</div>
+<div id="payment-modal" class="modal">
+    <div class="modal-content" style="max-width: 400px;">
+        <div class="modal-header">
+            <h4>Xác nhận Thanh toán</h4>
+            <span class="modal-close">&times;</span>
+        </div>
+        <div id="payment-modal-body" style="text-align: center; padding: 15px 20px;">
+            </div>
+        <form id="payment-form" style="padding: 0 20px 20px 20px;">
+            <div class="form-group">
+                <label for="payment-method-select">Phương thức thanh toán</label>
+                <select id="payment-method-select" required>
+                    <option value="">-- Chọn phương thức --</option>
+                    <option value="Tiền mặt">Tiền mặt</option>
+                    <option value="Ngân hàng">Ngân hàng</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary" id="cancel-payment-btn">Hủy</button>
+                <button type="submit" class="btn btn-primary">Xác nhận Thanh toán</button>
+            </div>
+        </form>
+    </div>
+    </div>
+ 
+<script src="../data-service.js"></script>
+<script src="../layout.js"></script>
+<script src="quanly_ban-logic.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+
+        /* CSS ĐẶC THÙ CHO TRANG TRỢ GIÚP */
+        .content-panel h2 {
+            font-size: 28px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .content-panel p.intro-text {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .help-accordion {
+            margin-top: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #ddd;
+        }
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+
+        .accordion-header {
+            background-color: #f9fafb;
+            color: var(--primary-color);
+            cursor: pointer;
+            padding: 18px 25px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background-color: #f1f5f9;
+        }
+
+        .accordion-header .toggle-icon {
+            font-size: 16px;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .accordion-item.active .accordion-header .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            padding: 0 25px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+            color: #444;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .accordion-content .content-inner {
+             padding: 20px 0;
+        }
+
+        .accordion-content ul {
+            padding-left: 20px;
+        }
+        .accordion-content li {
+            margin-bottom: 10px;
+        }

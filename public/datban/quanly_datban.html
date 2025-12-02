@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Đặt Bàn - BI-A 99BILLARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="quanly_datban.css">
+</head>
+<body>
+<div id="message-box" class="message-box"></div>
+
+<div class="app-container">
+    <div id="header-placeholder"></div>
+
+    <main class="main-content">
+        <div class="content-panel">
+            <h2>Lịch Đặt Bàn</h2>
+            <div class="controls">
+                <div class="filters">
+                    <label for="startDateFilter">Từ ngày:</label>
+                    <input type="date" id="startDateFilter">
+                    <label for="endDateFilter">Đến ngày:</label>
+                    <input type="date" id="endDateFilter">
+                    <div id="date-presets" style="display: flex; gap: 5px; margin-left: 5px;">
+                        <button id="todayBtn" class="btn btn-sm btn-primary">Hôm nay</button>
+                        <button id="yesterdayBtn" class="btn btn-sm btn-secondary">Hôm qua</button>
+                        <button id="last7DaysBtn" class="btn btn-sm btn-secondary">7 ngày qua</button>
+                        <button id="thisMonthBtn" class="btn btn-sm btn-secondary">Tháng này</button>
+                    </div>
+                     <input type="text" id="searchInput" placeholder="Tìm theo tên/SĐT khách hàng..." style="margin-left: 10px;">
+                </div>
+                <button id="addBookingBtn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Tạo Lịch Đặt Mới</button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Thời Gian</th>
+                            <th>Tên Bàn</th>
+                            <th>Khách Hàng</th>
+                            <th>Trạng Thái</th>
+                            <th style="width: 250px;">Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingTableBody"></tbody>
+                </table>
+            </div>
+            <div id="pagination-container" class="pagination-controls"></div>
+        </div>
+    </main>
+    
+    <div id="footer-placeholder"></div>
+</div>
+
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalTitle">Tạo Lịch Đặt Bàn</h3>
+            <span class="close-btn">&times;</span>
+        </div>
+        <form id="bookingForm">
+            <input type="hidden" id="bookingId">
+            <div class="form-group">
+                <label for="bookingDateTime">Thời gian đặt</label>
+                <input type="datetime-local" id="bookingDateTime" required>
+            </div>
+            <div class="form-group">
+                <label for="tableId">Chọn bàn</label>
+                <select id="tableId" required></select>
+            </div>
+            <div class="form-group">
+                <label for="customerId">Chọn khách hàng (nếu có)</label>
+                <select id="customerId"></select>
+            </div>
+             <div class="form-group">
+                <label for="customerName">Tên khách đặt</label>
+                <input type="text" id="customerName" required placeholder="Nhập tên nếu là khách mới">
+            </div>
+            <div class="form-group">
+                <label for="customerPhone">SĐT khách đặt</label>
+                <input type="tel" id="customerPhone" required placeholder="Nhập SĐT để liên hệ">
+            </div>
+            <div class="form-group">
+                <label for="notes">Ghi chú</label>
+                <input type="text" id="notes">
+            </div>
+            <div class="form-group" id="saveNewCustomerContainer" style="display: none;">
+                <label>
+                    <input type="checkbox" id="saveNewCustomer"> Tự động lưu thông tin khách hàng mới
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary close-btn">Hủy</button>
+                <button type="submit" class="btn btn-primary">Lưu Lịch Đặt</button>
+            </div>
+        </form>
+    </div>
+</div>
+ 
+<script src="../data-service.js"></script> 
+<script src="../layout.js"></script>
+<script src="quanly_datban-logic.js" defer></script>
+
+</body>
+</html>

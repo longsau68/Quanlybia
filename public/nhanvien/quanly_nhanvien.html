@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Nhân sự - PHẦN MỀM QUẢN LÝ QUÁN BI-A 99BILLARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+   <link rel="stylesheet" href="quanly_nhanvien.css">
+</head>
+<body>
+    <div class="app-container">
+        <div id="header-placeholder"></div>
+        
+        <div class="content-wrapper">
+            <main class="main-content">
+                <div class="content-panel active" id="personnel-management">
+                    <div class="tab-container">
+                        <button class="tab-button active" data-tab="employee-management"><i class="fa-solid fa-users"></i> Quản lý nhân viên</button>
+                        <button class="tab-button" data-tab="attendance"><i class="fa-solid fa-calendar-days"></i> Chấm công</button>
+                        <button class="tab-button" data-tab="shift-registration"><i class="fa-solid fa-clipboard-check"></i> Đăng ký ca</button>
+                    </div>
+
+                    <div id="employee-management" class="tab-content active">
+                        <h2>Quản lý Nhân viên</h2>
+                        <div class="table-controls">
+                            <button class="btn btn-primary" id="addEmployeeBtn"><i class="fa-solid fa-user-plus"></i> Thêm nhân viên</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table" id="employeeTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Hình ảnh</th>
+                                        <th>Tên nhân viên</th>
+                                        <th>Chức vụ</th>
+                                        <th>Số điện thoại</th>
+                                        <th class="actions-header">Hành động</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+        
+                    <div id="attendance" class="tab-content">
+                        <h2>Chấm công nhân viên</h2>
+                        <div class="search-container">
+                            <input type="number" id="employeeIdInput" placeholder="Nhập ID nhân viên">
+                            <button class="btn btn-primary" id="searchEmployeeBtn">Tìm kiếm</button>
+                        </div>
+                        <div id="attendanceContent" style="display: none;">
+                            <div class="employee-info-panel">
+                                <img id="searchedEmployeeAvatar" src="" alt="Avatar">
+                                <h3 id="searchedEmployeeName"></h3>
+                                <p id="searchedEmployeePosition"></p>
+                            </div>
+                            <div class="calendar-controls">
+                                <button class="week-nav-btn" id="prevWeekBtn"><i class="fa-solid fa-angle-left"></i></button>
+                                <span id="weekInfo" class="week-info"></span>
+                                <button class="week-nav-btn" id="nextWeekBtn"><i class="fa-solid fa-angle-right"></i></button>
+                                <button id="currentWeekBtn">Hôm nay</button>
+                            </div>
+                            <div class="table-controls">
+                                <span></span>
+                            </div>
+                            <div class="shift-table-wrapper active">
+                                <table class="shift-table" id="shiftTable">
+                                    <thead><tr><th>Nhân viên</th></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+        
+                    <div id="shift-registration" class="tab-content">
+    <h2>Đăng ký ca làm việc</h2>
+    <div class="search-container">
+        <input type="number" id="regEmployeeIdInput" placeholder="Nhập ID nhân viên">
+        <button class="btn btn-primary" id="searchRegEmployeeBtn">Tìm kiếm</button>
+    </div>
+    <div id="registrationContent" style="display: none;">
+        <div class="employee-info-panel">
+            <img id="regEmployeeAvatar" src="" alt="Avatar">
+            <h3 id="regEmployeeName"></h3>
+            <p id="regEmployeePosition"></p>
+        </div>
+        <div class="calendar-controls">
+            <button class="week-nav-btn" id="prevRegWeekBtn"><i class="fa-solid fa-angle-left"></i></button>
+            <span id="regWeekInfo" class="week-info"></span>
+            <button class="week-nav-btn" id="nextRegWeekBtn"><i class="fa-solid fa-angle-right"></i></button>
+            <button id="nextWeekRegBtn">Tuần tiếp theo</button>
+        </div>
+        
+        <p id="deadlineInfo" style="text-align: center; color: #666; font-style: italic;"></p>
+
+        <div class="shift-table-wrapper active">
+            <table class="shift-table" id="shiftRegTable">
+                <thead><tr><th>Nhân viên</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div style="text-align: right; margin-top: 20px;">
+            <button class="btn btn-primary" id="saveShiftRegBtn"><i class="fa-solid fa-floppy-disk"></i> Lưu đăng ký</button>
+        </div>
+    </div>
+</div>
+                </div>
+            </main>
+        </div>
+        <div id="footer-placeholder"></div>
+    </div>
+    
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <div id="employeeModal" class="modal">
+        <div class="modal-header">
+            <h4 id="employeeModalTitle">Thêm Nhân viên mới</h4>
+            <button class="btn-secondary" style="border:none; cursor:pointer;" onclick="closeModal('employeeModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="employeeForm">
+                <input type="hidden" id="employeeId">
+                <div class="form-group">
+                    <label for="employeeGeneratedId">Mã Nhân viên</label>
+                    <input type="text" id="employeeGeneratedId" name="employeeGeneratedId" readonly style="background-color: #e9ecef; cursor: not-allowed;">
+                    <small style="color: #6c757d;"><i>Mã này được tạo tự động.</i></small>
+                </div>
+                <div class="form-group">
+                    <label for="employeeName">Tên Nhân viên</label>
+                    <input type="text" id="employeeName" name="employeeName" required>
+                </div>
+                <div class="form-group">
+                    <label for="employeePosition">Chức vụ</label>
+                    <select id="employeePosition" name="employeePosition">
+                        <option value="Quản lý">Quản lý</option>
+                        <option value="Thu ngân">Thu ngân</option>
+                        <option value="Phục vụ">Phục vụ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="employeePhone">Số điện thoại</label>
+                    <input type="tel" id="employeePhone" name="employeePhone">
+                </div>
+                <div class="form-group">
+                    <label for="employeeAvatar">URL ảnh đại diện</label>
+                    <input type="text" id="employeeAvatar" name="employeeAvatar">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal('employeeModal')">Hủy</button>
+            <button class="btn btn-primary" onclick="saveEmployee()">Lưu</button>
+        </div>
+    </div>
+    
+    <div id="confirmModal" class="modal">
+        <div class="modal-header">
+            <h4 id="confirmModalTitle"><i class="fa-solid fa-triangle-exclamation"></i> Xác nhận</h4>
+            <button class="btn-secondary" style="border:none; cursor:pointer;" onclick="closeModal('confirmModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <p id="confirmModalText">Bạn có chắc chắn muốn thực hiện hành động này?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="closeModal('confirmModal')">Hủy</button>
+            <button class="btn btn-danger" id="confirmActionBtn">Xác nhận</button>
+        </div>
+    </div>
+ 
+<script src="../data-service.js"></script> 
+<script src="../layout.js"></script>
+<script src="quanly_nhanvien-logic.js" defer></script>
+<div id="message-box" class="message-box" style="display: none;"></div>
+</body>
+</html>

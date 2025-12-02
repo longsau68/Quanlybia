@@ -1,0 +1,715 @@
+/* === VARIABLES === */
+:root {
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+}
+
+/* === GENERAL STYLES === */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: #0c3e8e;
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: black;
+}
+.btn-secondary:hover {
+    background-color: #ccc;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+.btn-danger:hover {
+    background-color: #b71c1c;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+.btn-success:hover {
+    background-color: #388e3c;
+}
+
+.btn:disabled,
+.btn:disabled:hover {
+    background-color: #ccc;
+    cursor: not-allowed;
+    color: #666;
+}
+
+.export-btn {
+    background-color: #2e7d32;
+    color: white;
+}
+.export-btn:hover {
+    background-color: #1b5e20;
+}
+
+
+/* === TABS & CONTENT PANELS === */
+.tab-container {
+    border-bottom: 2px solid #ddd;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #999;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.tab-button.active {
+    color: var(--primary-color);
+}
+.tab-button::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+.tab-button.active::after {
+    background-color: var(--primary-color);
+}
+.tab-button i {
+    font-size: 18px;
+    color: #999;
+    transition: color 0.3s ease;
+}
+.tab-button.active i {
+    color: var(--primary-color);
+}
+
+.content-panel {
+    display: none;
+}
+.content-panel.active {
+    display: block;
+}
+.content-panel h2 {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+
+/* === TABLE STYLES (GENERAL) === */
+.table-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.search-container input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.data-table,
+.shift-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.data-table th, .data-table td,
+.shift-table th, .shift-table td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+.data-table th,
+.shift-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    text-align: center;
+}
+
+
+/* === EMPLOYEE LIST TABLE === */
+.data-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.data-table .avatar-cell {
+    width: 60px;
+    text-align: center;
+}
+.data-table .avatar-cell img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.data-table .action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.data-table .action-buttons button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    transition: color 0.2s ease;
+}
+.data-table .action-buttons .edit-btn {
+    color: var(--secondary-color);
+}
+.data-table .action-buttons .edit-btn:hover {
+    color: var(--primary-color);
+}
+.data-table .action-buttons .delete-btn {
+    color: var(--danger-color);
+}
+.data-table .action-buttons .delete-btn:hover {
+    color: #b71c1c;
+}
+
+
+/* === SHIFT SCHEDULE TABLE === */
+.shift-table-wrapper {
+    display: none;
+}
+.shift-table-wrapper.active {
+    display: block;
+}
+
+.shift-table {
+    table-layout: fixed;
+    min-width: 900px;
+}
+.shift-table th:first-child,
+.shift-table td:first-child {
+    width: 200px;
+    min-width: 200px;
+}
+.shift-table th,
+.shift-table td {
+    vertical-align: top;
+    position: relative;
+    text-align: center;
+}
+.shift-table th {
+    background-color: var(--background-color);
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.employee-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+.employee-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--secondary-color);
+}
+.employee-info .name {
+    font-weight: 500;
+    margin: 0;
+    font-size: 15px;
+    color: var(--primary-color);
+}
+.employee-info .position {
+    font-size: 12px;
+    color: #666;
+    margin: 0;
+}
+
+/* Individual shift cell content */
+.shift-cell-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+    min-height: 80px;
+}
+.shift-cell-content.registration {
+    align-items: flex-start;
+    padding: 5px;
+    min-height: auto;
+}
+
+.shift-item {
+    position: relative;
+    background-color: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    transition: background-color 0.2s ease;
+}
+.shift-item:hover {
+    background-color: #f0f0f0;
+}
+.shift-item:hover .delete-shift-btn {
+    opacity: 1;
+}
+
+.shift-time {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 5px;
+}
+.shift-time i {
+    font-size: 14px;
+    color: var(--secondary-color);
+}
+
+.time-entry-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+.time-entry-buttons .btn {
+    background-color: #e3f2fd;
+    border: 1px solid #bbdefb;
+    color: #1a73e8;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+}
+.time-entry-buttons .btn:hover {
+    background-color: #c8e6f3;
+}
+.time-entry-buttons .btn.absent-btn {
+    background-color: #ffebee;
+    border-color: #ffcdd2;
+    color: var(--danger-color);
+}
+.time-entry-buttons .btn.absent-btn:hover {
+    background-color: #ffcdd2;
+}
+
+.time-entry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: #666;
+    margin-top: 5px;
+}
+.time-entry strong {
+    font-weight: 600;
+    color: #333;
+}
+.total-hours {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--success-color);
+    margin-top: 5px;
+}
+
+.status-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: white;
+    white-space: nowrap;
+    position: absolute;
+    top: -8px;
+    right: 8px;
+}
+.status-badge.present {
+    background-color: var(--success-color);
+}
+.status-badge.late {
+    background-color: var(--warning-color);
+}
+.status-badge.absent {
+    background-color: var(--danger-color);
+}
+
+.delete-shift-btn {
+    font-size: 10px;
+    color: var(--danger-color);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    padding: 2px 5px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+}
+
+.add-shift-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px dashed #ccc;
+    background: none;
+    color: #999;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: all 0.2s ease;
+}
+.add-shift-btn:hover {
+    background-color: #f0f0f0;
+    border-color: #999;
+    color: #666;
+}
+
+.shift-reg-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* === CALENDAR CONTROLS === */
+.calendar-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.calendar-controls button {
+    background: none;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+.calendar-controls button:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+.calendar-controls .week-nav-btn {
+    border: none;
+    font-size: 20px;
+    padding: 5px 10px;
+}
+.calendar-controls .week-info {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--primary-color);
+    min-width: 250px;
+    text-align: center;
+}
+
+/* === EMPLOYEE INFO PANEL (FOR INDIVIDUAL VIEW) === */
+.employee-info-panel {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.employee-info-panel img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    margin-bottom: 10px;
+}
+.employee-info-panel h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 24px;
+}
+.employee-info-panel p {
+    margin: 0;
+    color: #666;
+    font-style: italic;
+}
+
+
+/* === MODAL STYLES === */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 400px;
+    max-width: 90%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+}
+.modal.active {
+    display: block;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+.modal-header h4 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.modal-body .form-group {
+    margin-bottom: 15px;
+}
+.modal-body .form-group input,
+.modal-body .form-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Confirmation Modal Specifics */
+#confirmModal .modal-footer {
+    justify-content: center;
+}
+#confirmModal h4 {
+    color: var(--danger-color);
+}
+#confirmModal p {
+    text-align: center;
+}
+
+/* Shift Selection Modal */
+.shift-modal-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.shift-modal-list .shift-option {
+    width: 100%;
+    background-color: #f0f4f8;
+    color: var(--primary-color);
+    font-weight: 500;
+}
+.shift-modal-list .shift-option.active,
+.shift-modal-list .shift-option:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+
+/* === TOAST MESSAGE BOX === */
+.message-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 10000;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.message-box.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+.message-box.success {
+    background-color: #4caf50; /* Green for success */
+}
+.message-box.error {
+    background-color: #f44336; /* Red for error */
+}
+
+
+/* === RESPONSIVE DESIGN === */
+
+/* --- Tablet (max-width: 1024px) --- */
+@media (max-width: 1024px) {
+    .content-panel h2 {
+        font-size: 24px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    .tab-button {
+        padding: 8px 12px;
+        font-size: 15px;
+        gap: 8px;
+    }
+
+    .data-table th, .data-table td,
+    .shift-table th, .shift-table td {
+        padding: 10px;
+    }
+
+    .calendar-controls .week-info {
+        min-width: 200px;
+        font-size: 16px;
+    }
+}
+
+
+/* --- Mobile (max-width: 768px) --- */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 15px;
+    }
+
+    .tab-container {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .tab-button {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .table-controls,
+    .search-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .search-container input,
+    .search-container button,
+    .table-controls .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .table-wrapper,
+    .shift-table-wrapper {
+        overflow-x: auto;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .data-table {
+        min-width: 600px;
+    }
+    
+    .shift-table {
+        min-width: 800px;
+    }
+
+    .modal {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .modal-header h4 {
+        font-size: 18px;
+    }
+
+    .calendar-controls {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .calendar-controls .week-info {
+        order: -1; /* Move week info to the top */
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .employee-info-panel h3 {
+        font-size: 20px;
+    }
+}

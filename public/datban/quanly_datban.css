@@ -1,0 +1,385 @@
+/* === BIẾN MÀU VÀ THIẾT LẬP CHUNG === */
+:root {
+    --primary-color: #0d47a1;
+    --secondary-color: #1976d2;
+    --text-color: #333;
+    --light-text-color: #f0f4f8;
+    --background-color: #eef2f6;
+    --card-background: #ffffff;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-dark: 0 2px 10px rgba(0, 0, 0, 0.15);
+    --danger-color: #f44336;
+    --success-color: #4CAF50;
+    --warning-color: #fb8c00;
+    --grey-color: #757575;
+}
+
+/* === PHONG CÁCH CƠ BẢN === */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content-panel {
+    background-color: var(--card-background);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+}
+
+.content-panel h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 28px;
+}
+
+.message-box {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4caf50;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
+    display: none;
+}
+
+/* === KHU VỰC ĐIỀU KHIỂN VÀ BỘ LỌC === */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.filters label {
+    font-weight: 500;
+}
+
+.filters input[type="date"],
+.filters input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* === PHONG CÁCH NÚT BẤM (BUTTON) === */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: center;
+}
+
+.btn-sm {
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #f0f4f8;
+    color: var(--primary-color);
+    border: 1px solid #d1d9e6;
+}
+
+.btn-secondary:hover {
+    background-color: #e4e9f1;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+/* === BẢNG DỮ LIỆU (DATA TABLE) === */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.data-table th {
+    background-color: var(--background-color);
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.actions-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* === TRẠNG THÁI (STATUS) === */
+.status-badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-confirmed { background-color: var(--primary-color); }
+.status-completed { background-color: var(--success-color); }
+.status-cancelled { background-color: var(--grey-color); }
+.status-noshow   { background-color: #333; }
+
+.overdue-text {
+    color: var(--danger-color);
+    font-size: 12px;
+    font-style: italic;
+    margin-left: 5px;
+}
+
+/* === PHÂN TRANG (PAGINATION) === */
+.pagination-controls {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.pagination-controls button {
+    margin: 0 3px;
+}
+
+/* === MODAL (HỘP THOẠI) === */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.close-btn {
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+    font-weight: bold;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* === FORM TRONG MODAL === */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+    height: 42px;
+    line-height: 1.2;
+}
+
+#saveNewCustomerContainer label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+#saveNewCustomerContainer input[type="checkbox"] {
+    margin: 0;
+    width: auto;
+    height: 18px;
+    accent-color: var(--primary-color);
+}
+
+/* ======================================= */
+/* === MEDIA QUERIES CHO RESPONSIVE === */
+/* ======================================= */
+
+/* --- Tối ưu cho Máy tính bảng (Tablet) --- */
+@media (max-width: 1024px) {
+    .content-panel {
+        padding: 25px;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters,
+    #date-presets {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .filters input[type="text"] {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-top: 10px;
+    }
+
+    #addBookingBtn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 12px;
+        white-space: nowrap;
+    }
+}
+
+/* --- Tối ưu cho Điện thoại (Mobile) --- */
+@media (max-width: 767px) {
+    body {
+        font-size: 14px;
+    }
+
+    .content-panel {
+        padding: 15px;
+    }
+
+    .content-panel h2 {
+        font-size: 22px;
+    }
+
+    .filters {
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+    }
+
+    .filters label {
+        margin-bottom: -10px;
+    }
+
+    .filters input[type="date"] {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #date-presets {
+        gap: 8px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .btn-sm {
+        flex-grow: 1;
+        font-size: 13px;
+        padding: 8px 5px;
+        width: auto;
+    }
+
+    .actions-cell .btn {
+        width: auto;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

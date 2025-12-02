@@ -1,0 +1,534 @@
+      :root {
+            --primary-color: #0d47a1;
+            --secondary-color: #1976d2;
+            --text-color: #333;
+            --light-text-color: #f0f4f8;
+            --background-color: #eef2f6;
+            --card-background: #ffffff;
+            --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-dark: 0 2px 10px rgba(0, 0, 0, 0.15);
+            --danger-color: #d32f2f;
+            --success-color: #388e3c;
+        }
+
+        /* ===================== GLOBAL STYLES ===================== */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* ===================== MAIN CONTENT ===================== */
+        .main-content {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content-panel {
+            background-color: var(--card-background);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .content-panel h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 28px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-panel p {
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* Styles specific to settings page */
+        .settings-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .settings-nav {
+            width: 250px;
+            background-color: var(--background-color);
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: var(--shadow-light);
+            height: fit-content;
+        }
+
+        .settings-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .settings-nav li a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .settings-nav li a:hover,
+        .settings-nav li a.active {
+            background-color: var(--secondary-color);
+            color: var(--light-text-color);
+        }
+        
+        .settings-nav li a:hover i,
+        .settings-nav li a.active i {
+            color: var(--light-text-color);
+        }
+
+        .settings-nav i {
+            color: var(--secondary-color);
+            font-size: 18px;
+        }
+
+        .settings-content {
+            flex-grow: 1;
+            background-color: var(--card-background);
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            padding: 30px;
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background-color: var(--background-color);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+            background-color: var(--card-background);
+        }
+
+        .btn-save, .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--light-text-color);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-save:hover, .btn-primary:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-add-section {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-add-section:hover {
+            background-color: #1565c0;
+        }
+        
+        /* === PERMISSIONS & STAFF TABLE STYLES === */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+        .data-table th, .data-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .data-table th {
+            background-color: var(--background-color);
+            font-weight: 600;
+        }
+        .data-table .actions-cell {
+             width: 120px;
+             text-align: center;
+        }
+        .actions-cell button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            margin: 0 8px;
+            transition: color 0.2s ease;
+        }
+        .actions-cell .btn-edit { color: var(--secondary-color); }
+        .actions-cell .btn-edit:hover { color: var(--primary-color); }
+        .actions-cell .btn-delete { color: var(--danger-color); }
+        .actions-cell .btn-delete:hover { color: #b71c1c; }
+        .actions-cell .btn-delete:disabled { color: #ccc; cursor: not-allowed; }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #ccc; transition: .4s; border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+            background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--primary-color); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        /* === HELP EDITOR STYLES === */
+        .help-editor-item {
+            border: 1px solid #ddd; border-radius: 8px; margin-bottom: 15px;
+            background-color: #fdfdfd; overflow: hidden; transition: all 0.3s ease;
+        }
+        .help-editor-header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 20px; cursor: pointer; background-color: #f9fafb;
+        }
+        .help-editor-header h4 { margin: 0; font-weight: 600; color: var(--primary-color); }
+        .header-controls { display: flex; align-items: center; gap: 10px; }
+        .toggle-icon { font-size: 16px; transition: transform 0.3s ease; }
+        .help-editor-item.collapsed .toggle-icon { transform: rotate(-90deg); }
+        .help-editor-content {
+            padding: 0 20px 20px 20px; border-top: 1px solid #eee;
+            transition: max-height 0.3s ease-in-out; max-height: 1000px;
+        }
+        .help-editor-item.collapsed .help-editor-content {
+            max-height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden;
+        }
+        .ck-editor__editable_inline { min-height: 150px; }
+        .help-editor-controls {
+            display: flex; justify-content: space-between;
+            align-items: center; margin-top: 20px;
+        }
+        .btn-delete-section {
+            background: none; border: none; color: #d32f2f;
+            cursor: pointer; font-size: 20px;
+        }
+        
+        /* === MODAL STYLES (FOR STAFF MANAGEMENT) === */
+        .modal-backdrop {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5); z-index: 1000;
+            display: none; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background-color: var(--card-background); padding: 30px;
+            border-radius: 12px; box-shadow: var(--shadow-dark);
+            width: 90%; max-width: 450px;
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px;
+        }
+        .modal-header h3 { margin: 0; color: var(--primary-color); }
+        .close-modal-btn { background: none; border: none; font-size: 24px; cursor: pointer; }
+        .modal-footer { text-align: right; margin-top: 30px; }
+        #modal-message {
+            color: var(--danger-color); font-size: 14px; min-height: 20px; text-align: left;
+        }
+        
+        /* === ADDED STYLES FOR SHIFT SETTINGS === */
+        .work-days-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: var(--background-color);
+        }
+        .work-days-container label {
+            font-weight: 500;
+            color: var(--text-color);
+            cursor: pointer;
+        }
+        .shift-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .shift-item input[type="time"] {
+            padding: 10px;
+            flex-grow: 1;
+        }
+        .btn-delete-shift {
+            background: none;
+            border: none;
+            color: var(--danger-color);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 5px;
+        }
+       /* ================================================================ */
+/* === START: REFINED PERMISSIONS TABLE STYLES (FIXED) === */
+/* ================================================================ */
+
+/* Wrapper để bo tròn góc và tạo bóng cho bảng PHÂN QUYỀN */
+#permissions .table-wrapper {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid #e0e6ed;
+}
+
+/* Tùy chỉnh lại bảng PHÂN QUYỀN */
+#permissions .data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Tùy chỉnh Header của bảng PHÂN QUYỀN */
+#permissions .data-table th {
+    background-color: #f8f9fa;
+    padding: 16px;
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary-color);
+    border-bottom: 1px solid #e0e6ed;
+}
+
+#permissions .data-table th:first-child {
+    width: 25%;
+}
+
+/* Tùy chỉnh các dòng của bảng PHÂN QUYỀN */
+#permissions .data-table tr {
+    border-bottom: 1px solid #e0e6ed;
+}
+
+#permissions .data-table tr:last-child {
+    border-bottom: none;
+}
+
+#permissions .data-table td {
+    padding: 16px;
+    vertical-align: top;
+}
+
+/* Căn giữa cho tên chức năng chính trong bảng PHÂN QUYỀN */
+#permissions .feature-name-cell strong {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Sắp xếp các quyền con trong bảng PHÂN QUYỀN */
+#permissions .sub-features-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+/* Tùy chỉnh từng mục quyền (checkbox + text) trong bảng PHÂN QUYỀN */
+#permissions .permission-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+#permissions .permission-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-color);
+}
+/* ================================================================ */
+/* === START: RESPONSIVE STYLES FOR TABLETS & MOBILE === */
+/* ================================================================ */
+
+/* --- Giao diện cho máy tính bảng (<= 1024px) --- */
+@media (max-width: 1024px) {
+    .settings-container {
+        flex-direction: column; /* Chuyển bố cục thành cột */
+        gap: 30px;
+    }
+
+    .settings-nav {
+        width: 100%; /* Chiều rộng 100% cho thanh điều hướng */
+        height: auto;
+        padding: 15px;
+    }
+
+    .settings-nav ul {
+        display: flex; /* Hiển thị các mục trên một hàng */
+        overflow-x: auto; /* Cho phép cuộn ngang nếu không đủ chỗ */
+        padding-bottom: 10px; /* Thêm khoảng đệm để thanh cuộn không quá sát */
+    }
+    
+    .settings-nav li {
+        flex-shrink: 0; /* Ngăn các mục bị co lại */
+    }
+
+    .settings-nav li a {
+        padding: 12px 18px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .content-panel {
+        padding: 30px;
+    }
+}
+
+/* --- Giao diện cho điện thoại di động (<= 768px) --- */
+@media (max-width: 768px) {
+    .main-content {
+        padding: 15px;
+    }
+
+    .content-panel {
+        padding: 20px;
+    }
+
+    .content-panel h2 {
+        font-size: 24px; /* Giảm cỡ chữ tiêu đề chính */
+        gap: 12px;
+    }
+
+    .content-panel h3 {
+        font-size: 20px;
+    }
+    
+    .content-panel p {
+        font-size: 15px;
+    }
+    
+    .settings-content {
+        padding: 20px;
+    }
+
+    /* Tối ưu bảng */
+    .data-table {
+        font-size: 14px;
+    }
+
+    .data-table th, .data-table td {
+        padding: 10px 8px;
+    }
+    
+    .actions-cell button {
+        margin: 0 5px;
+    }
+
+    /* Tối ưu modal */
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .modal-content.modal-lg {
+       max-width: 95%;
+    }
+
+    /* Tối ưu các form */
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .btn-save, .btn-primary {
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+
+    .shift-item {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    /* Tối ưu lưới phân quyền */
+    #permissions .sub-features-container {
+        grid-template-columns: 1fr; /* Một cột trên màn hình nhỏ */
+        gap: 10px;
+    }
+    
+    #permissions .data-table th:first-child {
+        width: 35%;
+    }
+}

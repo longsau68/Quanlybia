@@ -1,0 +1,866 @@
+/* General Panel and Dashboard Styles */
+.panel-top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tab-nav {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.quick-dashboard {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 0;
+    flex-wrap: wrap;
+}
+
+.dashboard-card {
+    background-color: #fff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: none;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.dashboard-card .icon {
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.dashboard-card .info h4 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.dashboard-card .info p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.dashboard-card .icon.total {
+    background-color: var(--primary-color);
+}
+
+.dashboard-card .icon.playing {
+    background-color: var(--danger-color, #ef5350);
+}
+
+.dashboard-card .icon.empty {
+    background-color: var(--success-color, #4CAF50);
+}
+
+.dashboard-card .icon.reserved {
+    background-color: var(--warning-color, #fb8c00);
+}
+
+/* Root Variables and Global Styles */
+:root {
+    --primary-color: #0d47a1;
+    --secondary-color: #1976d2;
+    --text-color: #333;
+    --light-text-color: #f0f4f8;
+    --background-color: #eef2f6;
+    --card-background: #ffffff;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-dark: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Layout Styles */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content-wrapper {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    display: flex;
+    position: relative;
+}
+
+.main-content.sidebar-active {
+    gap: 20px;
+}
+
+.main-panel {
+    flex-grow: 1;
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.35s ease-in-out;
+}
+
+/* Tab Navigation */
+.tab-nav {
+    display: flex;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.tab-nav button {
+    background-color: transparent;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 500;
+    color: #999;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.tab-nav button.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.tab-nav button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+.tab-content {
+    flex-grow: 1;
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Table Area and Grid Styles */
+.table-area h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.table-area p {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.table-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.table-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    flex-grow: 1;
+    margin-top: 25px;
+}
+
+.table-card {
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 150px;
+}
+
+.table-card:hover,
+.table-card.selected {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+/* Table Card Status Styles */
+.table-card.status-co-khach-sap-toi {
+    background-color: #fff8e1;
+    border-color: #fb8c00;
+}
+
+.table-card.status-trống {
+    background-color: #e8f5e9;
+}
+
+.table-card.status-đang-chơi {
+    background-color: #ef5350;
+    color: white;
+}
+
+.table-card.status-đã-đặt {
+    background-color: #ffebee;
+}
+
+/* Table Card Content Styles */
+.table-number {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.table-card.status-đang-chơi .table-number,
+.table-card.status-đang-chơi .table-info,
+.table-card.status-đang-chơi .table-time,
+.table-card.status-đang-chơi .table-price {
+    color: #fff;
+    font-weight: 500;
+}
+
+.table-time,
+.table-info {
+    font-size: 13px;
+    color: #666;
+}
+
+.table-card.status-đang-chơi .table-time {
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.table-card.status-đang-chơi .table-price {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.table-card-actions {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 6px;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.table-card-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    color: #555;
+    transition: color 0.2s;
+}
+
+.table-card-actions button:hover {
+    color: var(--primary-color);
+}
+
+.table-card.status-đang-chơi .table-card-actions,
+.table-card.status-đã-đặt .table-card-actions {
+    display: none;
+}
+
+/* Menu Grid Styles */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-dark);
+}
+
+.menu-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 8px;
+}
+
+.menu-item .item-name {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.menu-item .item-price {
+    font-size: 12px;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.menu-item.out-of-stock {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f0f0f0;
+}
+
+.menu-item.out-of-stock:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Customer Info Area */
+.customer-info-area {
+    background-color: #f0f4f8;
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.customer-info-area p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.customer-info-area p .name {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.customer-info-area .btn-link {
+    background: none;
+    border: none;
+    color: var(--secondary-color);
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Bill Sidebar Styles */
+.bill-sidebar {
+    width: 0;
+    min-width: 0;
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+    padding: 20px 0;
+    z-index: 999;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition: min-width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), width 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.main-content.sidebar-active .bill-sidebar {
+    width: 380px;
+    min-width: 380px;
+    padding: 20px;
+    opacity: 1;
+}
+
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+.bill-header h3 {
+    margin: 0;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.bill-header span {
+    font-size: 14px;
+    color: #666;
+}
+
+.bill-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#bill-details-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.bill-details h4 {
+    color: var(--primary-color);
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.bill-item-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.bill-item {
+    display: grid;
+    grid-template-columns: 1fr 50px 70px 30px;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.bill-item:last-child {
+    border-bottom: none;
+}
+
+.bill-item .item-name {
+    font-weight: 500;
+}
+
+.bill-item .item-qty input {
+    width: 40px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.bill-item .item-total {
+    text-align: right;
+    font-weight: 600;
+    color: var(--secondary-color);
+}
+
+.bill-item .delete-btn {
+    background-color: transparent;
+    border: none;
+    color: #e57373;
+    cursor: pointer;
+    padding: 0;
+    height: 100%;
+}
+
+.bill-item .delete-btn i {
+    font-size: 16px;
+}
+
+/* Bill Summary and Actions */
+.bill-summary {
+    background-color: var(--background-color);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.bill-summary p {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.bill-summary p.total {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.bill-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.bill-actions.has-print {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.bill-actions.has-print button:last-child {
+    grid-column: span 2;
+}
+
+/* Button Styles */
+.btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+}
+
+.btn-primary:hover {
+    background-color: #0b3a82;
+}
+
+.btn-secondary {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: #d1d8df;
+}
+
+.btn-danger {
+    background-color: #ef5350;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background-color: #d32f2f;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-dark);
+    width: 100%;
+    max-width: 500px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h4 {
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.modal-close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-table-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.modal-table-list .table-card {
+    padding: 15px;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Message Box */
+.message-box {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    background-color: #4caf50;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10000;
+    display: none;
+}
+
+/* Saved Bills Area */
+.saved-bills-area {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+}
+
+.saved-bills-area h4 {
+    color: var(--primary-color);
+}
+
+.saved-bills-list {
+    list-style: none;
+    padding: 0;
+}
+
+.saved-bills-list li {
+    padding: 10px;
+    border-bottom: 1px dashed #ddd;
+    font-size: 14px;
+}
+
+.saved-bills-list li a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.saved-bills-list li a:hover {
+    text-decoration: underline;
+}
+
+/* Pagination */
+.pagination-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.pagination-btn {
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 12px;
+    margin: 0 4px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.pagination-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+}
+
+.pagination-btn.active {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1200px) {
+    .quick-dashboard {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 992px) {
+    .main-content {
+        flex-direction: column;
+    }
+    .main-panel {
+        padding: 20px;
+    }
+    .main-content.sidebar-active .bill-sidebar {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        max-width: 350px;
+        height: auto;
+    }
+    .table-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .main-content {
+        padding: 10px;
+    }
+    .panel-top-section,
+    .table-management-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+    .tab-nav {
+        justify-content: center;
+    }
+    .main-content.sidebar-active .main-panel {
+        display: none;
+    }
+    .main-content.sidebar-active .bill-sidebar {
+        max-width: none;
+        position: static;
+        width: 100%;
+        min-width: 100%;
+        box-shadow: none;
+        border-radius: 12px;
+    }
+    .table-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 15px;
+    }
+    .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    .bill-actions.has-print {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-card {
+        min-width: 120px;
+    }
+    .dashboard-card .info h4 {
+        font-size: 16px;
+    }
+    .tab-nav button {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    .table-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .bill-to-print,
+    .bill-to-print * {
+        visibility: visible;
+    }
+    .bill-to-print {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+    }
+    .bill-to-print .bill-summary {
+        background-color: #f0f4f8 !important;
+        -webkit-print-color-adjust: exact;
+    }
+    .bill-to-print h3,
+    .bill-to-print h4 {
+        color: var(--primary-color) !important;
+        -webkit-print-color-adjust: exact;
+    }
+}

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Tổng hợp - PHẦN MỀM QUẢN LÝ QUÁN BI-A</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="baocao_tonghop.css">
+</head>
+
+<body>
+    <div id="update-notifier" class="update-notifier">
+        <i class="fa-solid fa-sync fa-spin"></i> Dữ liệu đã thay đổi, đang tự động cập nhật...
+    </div>
+
+    <div class="app-container">
+        <div id="header-placeholder"></div>
+
+        <div class="content-wrapper">
+            <main class="main-content">
+                <div class="content-panel">
+                    <h2><i class="fa-solid fa-chart-line"></i> BÁO CÁO TỔNG HỢP</h2>
+
+                    <nav class="main-tab-nav">
+                        <button class="main-tab-btn active" data-tab="kinhdoanh-tab"><i class="fa-solid fa-chart-pie"></i> Tổng quan Kinh doanh</button>
+                        <button class="main-tab-btn" data-tab="khachhang-tab"><i class="fa-solid fa-users"></i> Báo cáo Khách hàng</button>
+                        <button class="main-tab-btn" data-tab="nhansu-tab"><i class="fa-solid fa-user-tie"></i> Báo cáo Nhân sự</button>
+                    </nav>
+
+                    <div class="report-filters">
+                        <label for="shared-start-date">Từ ngày:</label>
+                        <input type="date" id="shared-start-date">
+                        <label for="shared-end-date">Đến ngày:</label>
+                        <input type="date" id="shared-end-date">
+                        <div class="date-quick-filters">
+                            <button class="quick-filter-btn" data-range="today">Hôm nay</button>
+                            <button class="quick-filter-btn" data-range="yesterday">Hôm qua</button>
+                            <button class="quick-filter-btn" data-range="last7days">7 ngày qua</button>
+                            <button class="quick-filter-btn active" data-range="this_month">Tháng này</button>
+                            <button class="quick-filter-btn" data-range="lastmonth">Tháng qua</button>
+                            <button class="quick-filter-btn" data-range="last_3_months">3 tháng qua</button>
+                            <button class="quick-filter-btn" data-range="all">Toàn bộ</button>
+                        </div>
+                    </div>
+
+                    <div id="kinhdoanh-tab" class="main-tab-content active">
+                        <nav class="inner-tab-nav">
+                            <button class="inner-tab-btn active" data-tab="kd-dashboard-tab"><i class="fa-solid fa-tachometer-alt"></i> Bảng điều khiển</button>
+                            <button class="inner-tab-btn" data-tab="kd-revenue-tab"><i class="fa-solid fa-sack-dollar"></i> Doanh thu & Lợi nhuận</button>
+                            <button class="inner-tab-btn" data-tab="kd-products-tab"><i class="fa-solid fa-cubes"></i> Sản phẩm</button>
+                            <button class="inner-tab-btn" data-tab="kd-tables-tab"><i class="fa-solid fa-table-tennis-paddle-ball"></i> Bàn / Phòng</button>
+                            <button class="inner-tab-btn" data-tab="kd-expenses-tab"><i class="fa-solid fa-file-invoice-dollar"></i> Chi phí</button>
+                            <button class="inner-tab-btn" data-tab="kd-hourly-tab"><i class="fa-solid fa-clock"></i> Theo giờ</button>
+                            <button class="inner-tab-btn" data-tab="bh-overview-tab"><i class="fa-solid fa-tachograph-digital"></i> Tổng quan Bán hàng</button>
+                            <button class="inner-tab-btn" data-tab="bh-top-items-tab"><i class="fa-solid fa-trophy"></i> Món Bán Chạy</button>
+                            <button class="inner-tab-btn" data-tab="bh-peak-hours-tab"><i class="fa-solid fa-clock"></i> Giờ Cao Điểm</button>
+                        </nav>
+
+                        <div id="kd-dashboard-tab" class="inner-tab-content active">
+                            <div class="kpi-grid">
+                                <div class="kpi-card revenue">
+                                    <div class="value" id="kpi-revenue">0đ</div>
+                                    <div class="title">Tổng Doanh thu</div>
+                                </div>
+                                <div class="kpi-card cogs">
+                                    <div class="value" id="kpi-cogs">0đ</div>
+                                    <div class="title">Giá Vốn Hàng Bán</div>
+                                </div>
+                                <div class="kpi-card gross-profit">
+                                    <div class="value" id="kpi-gross-profit">0đ</div>
+                                    <div class="title">Lợi Nhuận Gộp</div>
+                                </div>
+                                <div class="kpi-card net-profit">
+                                    <div class="value" id="kpi-net-profit">0đ</div>
+                                    <div class="title">Lợi Nhuận Ròng</div>
+                                </div>
+                            </div>
+                            <div class="chart-grid">
+                                <div class="chart-container">
+                                    <h3>Top 5 Sản phẩm (Doanh thu)</h3>
+                                    <canvas id="top-products-revenue-chart"></canvas>
+                                </div>
+                                <div class="chart-container">
+                                    <h3>Top 5 Sản phẩm (Lợi nhuận)</h3>
+                                    <canvas id="top-products-profit-chart"></canvas>
+                                </div>
+                                <div class="chart-container">
+                                    <h3>Doanh thu theo giờ</h3>
+                                    <canvas id="hourly-revenue-chart"></canvas>
+                                </div>
+                                <div class="chart-container">
+                                    <h3>Cơ cấu chi phí</h3>
+                                    <canvas id="expense-structure-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="kd-revenue-tab" class="inner-tab-content">
+                            <div class="header-with-controls">
+                                <h3>Báo cáo Doanh thu - Lợi nhuận theo ngày</h3>
+                                <div>
+                                    <label>Sắp xếp theo:</label>
+                                    <button class="btn active" id="sort-revenue-by-date">Ngày Mới Nhất</button>
+                                    <button class="btn" id="sort-revenue-by-revenue">Doanh Thu Cao Nhất</button>
+                                    <button class="btn" id="sort-revenue-by-netprofit">Lợi Nhuận Ròng</button>
+                                </div>
+                            </div>
+                            <div class="table-container" style="margin-top: 15px;">
+                                <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ngày</th>
+                                            <th class="text-right">Doanh thu</th>
+                                            <th class="text-right">Giá vốn</th>
+                                            <th class="text-right">Lợi nhuận gộp</th>
+                                            <th class="text-right">Chi phí khác</th>
+                                            <th class="text-right">Lợi nhuận ròng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kd-revenue-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="kd-products-tab" class="inner-tab-content">
+                            <div class="header-with-controls">
+                                <h3>Báo cáo Hiệu suất Sản phẩm</h3>
+                                <div>
+                                    <label>Sắp xếp theo:</label>
+                                    <button class="btn active" id="sort-product-by-revenue">Doanh Thu</button>
+                                    <button class="btn" id="sort-product-by-profit">Lợi Nhuận Gộp</button>
+                                    <button class="btn" id="sort-product-by-quantity">Số Lượng Bán</button>
+                                </div>
+                            </div>
+                            <div class="table-container" style="margin-top: 15px;">
+                                <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tên sản phẩm</th>
+                                            <th class="text-right">SL Bán</th>
+                                            <th class="text-right">Doanh thu</th>
+                                            <th class="text-right">Giá vốn</th>
+                                            <th class="text-right">Lợi nhuận gộp</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kd-products-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="kd-tables-tab" class="inner-tab-content">
+                            <div class="header-with-controls">
+                                <h3>Báo cáo Hiệu suất Bàn / Phòng</h3>
+                                <div>
+                                    <label>Sắp xếp theo:</label>
+                                    <button class="btn active" id="sort-table-by-revenue">Doanh Thu</button>
+                                    <button class="btn" id="sort-table-by-hours">Giờ Chơi</button>
+                                    <button class="btn" id="sort-table-by-avg">Doanh Thu TB</button>
+                                </div>
+                            </div>
+                            <div class="table-container" style="margin-top: 15px;">
+                                <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Tên Bàn/Phòng</th>
+                                            <th class="text-right">Tổng giờ chơi</th>
+                                            <th class="text-right">Tổng doanh thu</th>
+                                            <th class="text-right">Doanh thu TB/Giờ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kd-tables-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="kd-expenses-tab" class="inner-tab-content">
+                            <div class="header-with-controls">
+                                <h3>Báo cáo Phân tích Chi phí</h3>
+                                <div>
+                                    <label>Sắp xếp theo:</label>
+                                    <button class="btn active" id="sort-expense-by-amount">Số Tiền</button>
+                                    <button class="btn" id="sort-expense-by-name">Tên</button>
+                                </div>
+                            </div>
+                            <div class="table-container" style="margin-top: 15px;">
+                                <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Loại chi phí</th>
+                                            <th class="text-right">Tổng tiền</th>
+                                            <th class="text-right">Tỷ trọng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kd-expenses-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="kd-hourly-tab" class="inner-tab-content">
+                            <div class="header-with-controls">
+                                <h3>Báo cáo Doanh thu theo Khung giờ</h3>
+                                <div>
+                                    <label>Sắp xếp theo:</label>
+                                    <button class="btn active" id="sort-hourly-by-revenue">Doanh Thu</button>
+                                    <button class="btn" id="sort-hourly-by-hour">Khung Giờ</button>
+                                </div>
+                            </div>
+                            <div class="table-container" style="margin-top: 15px;">
+                                <table class="report-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Khung giờ</th>
+                                            <th class="text-right">Tổng doanh thu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="kd-hourly-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div id="bh-overview-tab" class="inner-tab-content">
+                            <div class="kpi-grid">
+                                <div class="kpi-card revenue">
+                                    <div class="value" id="total-revenue">0đ</div>
+                                    <div class="title">Tổng Doanh Thu</div>
+                                </div>
+                                <div class="kpi-card gross-profit">
+                                    <div class="value" id="total-profit">0đ</div>
+                                    <div class="title">Lợi Nhuận Gộp</div>
+                                </div>
+                                <div class="kpi-card bills">
+                                    <div class="value" id="total-bills">0</div>
+                                    <div class="title">Số Hóa Đơn</div>
+                                </div>
+                                <div class="kpi-card items">
+                                    <div class="value" id="total-items-sold">0</div>
+                                    <div class="title">Sản Phẩm Bán Ra</div>
+                                </div>
+                            </div>
+                            <div class="report-body">
+                                <div class="table-container full-width-container" style="margin-top:0">
+                                    <table class="sales-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Hạng</th>
+                                                <th>Tên Mặt Hàng</th>
+                                                <th class="text-right">SL Bán</th>
+                                                <th class="text-right">Doanh Thu</th>
+                                                <th class="text-right">Lợi Nhuận Ước Tính</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sales-summary-table-body"></tbody>
+                                    </table>
+                                </div>
+                                <div class="chart-container">
+                                    <h3 style="text-align: center;">Tỉ trọng Doanh thu (Top 5)</h3>
+                                    <canvas id="salesChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="bh-top-items-tab" class="inner-tab-content">
+                            <div class="header-with-controls">
+                                <h3>Xếp hạng các mặt hàng bán chạy nhất</h3>
+                                <div>
+                                    <label>Sắp xếp theo:</label>
+                                    <button class="btn active" id="sort-top-items-by-quantity">Số lượng</button>
+                                    <button class="btn" id="sort-top-items-by-revenue">Doanh thu</button>
+                                    <button class="btn" id="sort-top-items-by-profit">Lợi nhuận</button>
+                                </div>
+                            </div>
+                            <div class="table-container full-width-container" style="margin-top: 15px;">
+                                <table class="sales-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Hạng</th>
+                                            <th>Tên Mặt Hàng</th>
+                                            <th class="text-right">Số Lượng Bán</th>
+                                            <th class="text-right">Tổng Doanh Thu</th>
+                                            <th class="text-right">Lợi Nhuận Ước Tính</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top-items-table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="bh-peak-hours-tab" class="inner-tab-content">
+                            <div class="header-with-controls">
+                                <h3>Phân tích Giờ Cao Điểm</h3>
+                                <div>
+                                    <label>Sắp xếp theo:</label>
+                                    <button class="btn active" id="sort-peak-by-revenue">Doanh Thu</button>
+                                    <button class="btn" id="sort-peak-by-bills">Số Hóa Đơn</button>
+                                    <button class="btn" id="sort-peak-by-hour">Khung Giờ</button>
+                                </div>
+                            </div>
+                            <div class="report-body" style="grid-template-columns: 1fr; margin-top: 15px;">
+                                <div class="chart-container full-width-container">
+                                    <h4 style="text-align: center;">Doanh thu theo Giờ trong ngày</h4>
+                                    <canvas id="peak-hours-chart"></canvas>
+                                </div>
+                                <div class="table-container full-width-container">
+                                    <table class="sales-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Khung Giờ</th>
+                                                <th class="text-right">Số Hóa Đơn</th>
+                                                <th class="text-right">Tổng Doanh Thu</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="peak-hours-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="khachhang-tab" class="main-tab-content">
+                        <div class="kpi-grid">
+                            <div class="kpi-card revenue">
+                                <div id="total-customers" class="value">0</div>
+                                <div class="title">Tổng số khách hàng</div>
+                            </div>
+                            <div class="kpi-card net-profit">
+                                <div id="new-customers" class="value">0</div>
+                                <div class="title">Khách hàng mới</div>
+                            </div>
+                            <div class="kpi-card cogs">
+                                <div id="hibernating-customers" class="value">0</div>
+                                <div class="title">Khách hàng "ngủ đông"</div>
+                            </div>
+                        </div>
+                        <div class="report-grid">
+                            <div class="report-widget">
+                                <h3>Phân loại Hạng thành viên</h3>
+                                <canvas id="tierChart" style="max-height: 300px;"></canvas>
+                            </div>
+                            <div class="report-widget">
+                                <h3>Top 10 Khách hàng Chi tiêu Cao nhất</h3>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Tên</th>
+                                            <th>Tổng chi tiêu</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top-spending-table"></tbody>
+                                </table>
+                                <h3 style="margin-top: 20px;">Top 10 Khách hàng Thường xuyên nhất</h3>
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Tên</th>
+                                            <th>Số lượt đến</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="top-visits-table"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="nhansu-tab" class="main-tab-content">
+                        <div class="report-filters">
+                            <div style="margin-left: auto; display: flex; gap: 15px; align-items: center;">
+                                <label for="employeeFilter">Chọn nhân viên:</label>
+                                <select id="employeeFilter">
+                                    <option value="all">Tất cả nhân viên</option>
+                                </select>
+                                <button class="btn btn-primary" id="applyFilterBtn"><i class="fa-solid fa-filter"></i> Áp dụng</button>
+                            </div>
+                        </div>
+                        <div class="kpi-grid">
+                            <div class="kpi-card revenue">
+                                <div class="value" id="totalHoursValue">0</div>
+                                <div class="title">Tổng giờ làm</div>
+                            </div>
+                            <div class="kpi-card cogs">
+                                <div class="value" id="totalLateValue">0</div>
+                                <div class="title">Tổng lượt đi trễ</div>
+                            </div>
+                            <div class="kpi-card expense">
+                                <div class="value" id="totalAbsentValue">0</div>
+                                <div class="title">Tổng lượt vắng</div>
+                            </div>
+                            <div class="kpi-card active-staff">
+                                <div class="value" id="activeEmployeesValue">0</div>
+                                <div class="title">Nhân viên hoạt động</div>
+                            </div>
+                        </div>
+                        <div class="report-section">
+                            <h3><i class="fa-solid fa-table-list"></i> Báo cáo Chuyên cần</h3>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="attendanceReportTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Mã NV</th>
+                                            <th>Tên Nhân viên</th>
+                                            <th>Tổng số ca làm</th>
+                                            <th>Tổng giờ làm (giờ)</th>
+                                            <th>Số lần đi trễ</th>
+                                            <th>Số lần vắng</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="report-section">
+                            <h3><i class="fa-solid fa-chart-line"></i> Báo cáo Hiệu suất</h3>
+                            <div class="charts-grid">
+                                <div class="chart-container">
+                                    <h4>So sánh tổng giờ làm</h4>
+                                    <canvas id="workHoursChart"></canvas>
+                                </div>
+                                <div class="chart-container">
+                                    <h4>Phân bổ nhân sự theo chức vụ</h4>
+                                    <canvas id="positionDistributionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+        <div id="footer-placeholder"></div>
+    </div>
+
+    <script src="../data-service.js"></script>
+    <script src="../layout.js"></script>
+    <script src="baocao_tonghop-logic.js"></script>
+</body>
+
+</html>

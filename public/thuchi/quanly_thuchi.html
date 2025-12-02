@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sổ Quỹ Tiền Mặt - PHẦN MỀM QUẢN LÝ QUÁN BI-A 99BILLARDS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <link rel="stylesheet" href="quanly_thuchi.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="header-placeholder"></div>
+        
+        <div class="content-wrapper">
+            <aside class="finance-sidebar">
+                <div class="sidebar-tab-menu">
+                    <button class="active">Tiền mặt</button>
+                    <button>Ngân hàng</button>
+                    <button>Tổng quỹ</button>
+                </div>
+                
+                <div class="filter-section">
+                    <h3>Chi nhánh <i class="fa-solid fa-chevron-down"></i></h3>
+                    <div class="filter-content">
+                        <label class="checkbox-item">
+                            <input type="checkbox" checked>
+                            Chi nhánh trung tâm X
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3>Loại chứng từ <i class="fa-solid fa-chevron-down"></i></h3>
+                    <div class="filter-content">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="type-filter" value="income" checked>
+                            Phiếu thu
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="type-filter" value="expense" checked>
+                            Phiếu chi
+                        </label>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="main-content">
+                <div class="page-controls">
+                    <div class="date-filter-group">
+                        <label for="start-date">Từ ngày:</label>
+                        <input type="date" id="start-date">
+                        <label for="end-date">Đến ngày:</label>
+                        <input type="date" id="end-date">
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="🔍 Tìm theo mã phiếu / mô tả">
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-primary"><i class="fa-solid fa-plus"></i> Lập phiếu thu</button>
+                        <button class="btn-secondary"><i class="fa-solid fa-minus"></i> Lập phiếu chi</button>
+                        <button class="btn-export"><i class="fa-solid fa-arrow-up-from-bracket"></i> Xuất file</button>
+                    </div>
+                </div>
+
+                <div class="quick-filters-bar">
+                    <button class="quick-filter-btn" data-range="today">Hôm nay</button>
+                    <button class="quick-filter-btn" data-range="yesterday">Hôm qua</button>
+                    <button class="quick-filter-btn" data-range="last7days">7 ngày qua</button>
+                    <button class="quick-filter-btn active" data-range="thismonth">Tháng này</button>
+                </div>
+
+                <div class="finance-summary-row">
+                    <div class="summary-item">
+                        <span class="label">Quỹ đầu kỳ</span>
+                        <span class="value" id="beginning-balance">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Tổng thu</span>
+                        <span class="value income" id="total-income">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Tổng chi</span>
+                        <span class="value expense" id="total-expense">0</span>
+                    </div>
+                </div>
+
+                <div class="transaction-table-container">
+                    <table class="transaction-table">
+                        <thead>
+                            <tr>
+                                <th>Mã phiếu</th>
+                                <th>Thời gian</th>
+                                <th>Nguồn quỹ</th>
+                                <th>Mô tả</th>
+                                <th>Loại chi phí</th>
+                                <th>Số tiền</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-table-body"></tbody>
+                    </table>
+                </div>
+                <div id="pagination-controls" class="pagination-controls"></div>
+            </main>
+        </div>
+
+        <div id="message-box" class="message-box"></div>
+        <div id="footer-placeholder"></div>
+    </div>
+
+    <div id="addTransactionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Tạo Phiếu</h2>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="transactionId">Mã phiếu:</label>
+                    <input type="text" id="transactionId" required>
+                </div>
+                <div class="form-group">
+                    <label for="transactionType">Loại thu chi:</label>
+                    <select id="transactionType" required>
+                        <option value="income">Phiếu thu</option>
+                        <option value="expense">Phiếu chi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionSource">Nguồn quỹ:</label>
+                    <select id="transactionSource" required>
+                        <option value="">-- Chọn nguồn quỹ --</option>
+                        <option value="Tiền mặt">Tiền mặt</option>
+                        <option value="Ngân hàng">Ngân hàng</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionAmount">Số tiền:</label>
+                    <input type="number" id="transactionAmount" required>
+                </div>
+                <div class="form-group" id="expense-category-group" style="display: none;">
+                    <label for="transactionCategory">Loại chi phí:</label>
+                    <select id="transactionCategory"></select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionDescription">Mô tả chi tiết:</label>
+                    <input type="text" id="transactionDescription" required>
+                </div>
+                <button type="submit" class="btn-submit">Lưu phiếu</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="../data-service.js"></script> 
+    <script src="../layout.js"></script>
+    <script src="quanly_thuchi-logic.js" defer></script>
+
+</body>
+</html>

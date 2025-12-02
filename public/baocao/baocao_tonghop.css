@@ -1,0 +1,449 @@
+/* =================================================================== */
+/* ===         STYLESHEET FOR TONG HOP REPORT PAGE V2.0            === */
+/* =================================================================== */
+
+/* === 1. BIẾN MÀU VÀ BIẾN TOÀN CỤC (CSS VARIABLES) === */
+:root {
+    --primary-color: #0d47a1;          /* Xanh đậm chủ đạo */
+    --secondary-color: #1976d2;        /* Xanh dương phụ */
+    --text-color: #343a40;             /* Màu chữ chính */
+    --light-text-color: #ffffff;       /* Màu chữ sáng (trên nền tối) */
+    --background-color: #f4f7fa;       /* Màu nền chính của trang */
+    --card-background: #ffffff;        /* Màu nền các thẻ card, panel */
+    --border-color-light: #eef2f6;     /* Màu viền sáng */
+    --border-color-dark: #dee2e6;      /* Màu viền tối hơn */
+    --profit-color: #2e7d32;           /* Màu cho lợi nhuận */
+    --cogs-color: #ff9800;             /* Màu cho giá vốn */
+    --expense-color: #d32f2f;          /* Màu cho chi phí */
+    --shadow-light: 0 4px 25px rgba(0, 0, 0, 0.07); /* Đổ bóng nhẹ */
+}
+
+/* --- THAY ĐỔI MỚI: CSS cho thanh thông báo --- */
+.update-notifier {
+    position: fixed;
+    top: -60px; /* Bắt đầu ẩn ở trên */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 0 0 12px 12px;
+    z-index: 10001;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: top 0.4s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.update-notifier.show {
+    top: 0; /* Hiện ra bằng cách trượt xuống */
+}
+
+
+/* === 2. THIẾT LẬP CHUNG (GLOBAL STYLES) === */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Animation tiện ích */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* === 3. BỐ CỤC CHÍNH (MAIN LAYOUT) === */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.content-wrapper {
+    flex: 1;
+    padding: 0px; /* Tăng padding để thoáng hơn */
+}
+
+.main-content {
+    padding: 0;
+}
+
+.content-panel {
+    background-color: var(--card-background);
+    padding: 30px;
+    border-radius: 16px; /* Bo tròn nhiều hơn */
+    box-shadow: var(--shadow-light);
+}
+
+.content-panel h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    border-bottom: 2px solid var(--border-color-light);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* === 4. THANH ĐIỀU HƯỚNG (NAVIGATION TABS) === */
+.main-tab-nav, .inner-tab-nav {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--border-color-dark);
+    margin-bottom: 25px;
+}
+
+.main-tab-nav button, .inner-tab-nav button {
+    background-color: transparent;
+    border: none;
+    padding: 15px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    color: #555;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 3px solid transparent; /* Chuẩn bị cho hiệu ứng active */
+}
+
+.main-tab-nav button:hover, .inner-tab-nav button:hover {
+    color: var(--primary-color);
+    background-color: var(--border-color-light);
+}
+
+.main-tab-nav button.active, .inner-tab-nav button.active {
+    color: var(--primary-color);
+    font-weight: 600;
+    border-bottom-color: var(--primary-color); /* Hiệu ứng gạch chân khi active */
+}
+
+.main-tab-content, .inner-tab-content {
+    display: none;
+}
+
+.main-tab-content.active, .inner-tab-content.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+
+/* === 5. BỘ LỌC (FILTERS) === */
+.report-filters {
+    background-color: var(--border-color-light);
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.report-filters label {
+    font-weight: 500;
+}
+
+.report-filters input[type="date"], .report-filters select {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color-dark);
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+}
+
+.date-quick-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quick-filter-btn, .btn {
+    padding: 8px 18px;
+    font-size: 14px;
+    border: 1px solid var(--border-color-dark);
+    background-color: #fff;
+    color: var(--text-color);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.quick-filter-btn:hover, .btn:hover {
+    background-color: #e9ecef;
+    border-color: var(--secondary-color);
+}
+
+.quick-filter-btn.active, .btn.active {
+    background-color: var(--primary-color);
+    color: var(--light-text-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 5px rgba(13, 71, 161, 0.3);
+}
+
+
+/* === 6. THẺ THÔNG SỐ (KPI & SUMMARY CARDS) === */
+.kpi-grid, .summary-cards, .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.kpi-card, .summary-card, .dashboard-card {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    border-left: 5px solid transparent; /* Viền màu bên trái */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover, .summary-card:hover, .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+.kpi-card .title, .summary-card h3, .dashboard-card .card-title {
+    font-size: 15px;
+    color: #555;
+    margin: 0 0 10px 0;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.kpi-card .value, .summary-card .value, .dashboard-card .card-value {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+/* --- Phân loại màu cho các thẻ --- */
+.kpi-card.revenue, .summary-card.revenue { border-color: var(--primary-color); }
+.kpi-card.revenue .value, .summary-card.revenue .value { color: var(--primary-color); }
+
+.kpi-card.cogs { border-color: var(--cogs-color); }
+.kpi-card.cogs .value { color: var(--cogs-color); }
+
+.kpi-card.gross-profit, .summary-card.profit { border-color: var(--profit-color); }
+.kpi-card.gross-profit .value, .summary-card.profit .value { color: var(--profit-color); }
+
+.kpi-card.net-profit { border-color: #6a1b9a; }
+.kpi-card.net-profit .value { color: #6a1b9a; }
+
+.summary-card.bills { border-color: #ffa000; }
+.summary-card.items { border-color: var(--expense-color); }
+
+
+/* === 7. BIỂU ĐỒ VÀ BỐ CỤC LƯỚI (CHARTS & GRIDS) === */
+.chart-grid, .charts-grid, .report-grid, .report-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.chart-container {
+    position: relative;
+    height: 380px;
+    padding: 25px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    border: 1px solid var(--border-color-light);
+}
+
+.chart-container h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+.report-widget {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color-light);
+}
+
+.report-section {
+    margin-bottom: 40px;
+}
+
+.report-section h3, .report-widget h3 {
+    margin-top: 0;
+    color: var(--secondary-color);
+    font-size: 18px;
+    border-bottom: 1px solid var(--border-color-light);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+
+/* === 8. BẢNG BIỂU (TABLES - UPGRADED) === */
+.table-container, .table-wrapper {
+    overflow: hidden; /* Giúp bo tròn góc của bảng */
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    margin-top: 25px;
+    border: 1px solid var(--border-color-light);
+}
+
+.sales-table, .report-table, .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.sales-table th, .report-table th, .data-table th {
+    background-color: #f8f9fa; /* Nền xám nhạt, chuyên nghiệp */
+    color: var(--text-color);
+    font-weight: 600;
+    padding: 14px 18px;
+    text-align: left;
+    border-bottom: 2px solid var(--border-color-dark);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.sales-table td, .report-table td, .data-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-color-light);
+    vertical-align: middle;
+    color: #495057;
+}
+
+/* Bỏ viền dòng cuối */
+.sales-table tbody tr:last-child td,
+.report-table tbody tr:last-child td,
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Hiệu ứng khi di chuột */
+.sales-table tbody tr:hover,
+.report-table tbody tr:hover,
+.data-table tbody tr:hover {
+    background-color: #f0f4f8;
+    transition: background-color 0.2s ease-in-out;
+}
+
+/* Căn phải cho các cột số liệu */
+.text-right {
+    text-align: right;
+}
+.sales-table th.text-right, .report-table th.text-right, .data-table th.text-right {
+    text-align: right;
+}
+
+.font-bold, .data-table td.rank {
+    font-weight: 700;
+}
+
+.full-width-container {
+    grid-column: 1 / -1;
+}
+
+
+/* === 9. THIẾT KẾ ĐA PHƯƠNG TIỆN (RESPONSIVE DESIGN) === */
+@media (max-width: 1200px) {
+    .chart-grid, .charts-grid, .report-grid, .report-body {
+        grid-template-columns: 1fr; /* 1 cột trên màn hình nhỏ */
+    }
+}
+
+@media (max-width: 992px) {
+    .content-panel { padding: 20px; }
+    .main-tab-nav button, .inner-tab-nav button { padding: 12px 18px; font-size: 15px; }
+    .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+    .content-wrapper { padding: 15px; }
+    .report-filters { flex-direction: column; align-items: stretch; }
+    .date-quick-filters { justify-content: center; }
+    .main-tab-nav, .inner-tab-nav { flex-direction: column; align-items: stretch; }
+    .main-tab-nav button.active, .inner-tab-nav button.active { border-bottom-color: transparent; background-color: var(--border-color-light); border-radius: 8px;}
+}
+
+@media (max-width: 576px) {
+    .kpi-grid { grid-template-columns: 1fr; } /* 1 cột trên điện thoại */
+}
+/* --- Các màu bổ sung cho các thẻ khác --- */
+.kpi-card.expense { border-color: var(--expense-color); }
+.kpi-card.expense .value { color: var(--expense-color); }
+
+.kpi-card.bills { border-color: #ffa000; }
+.kpi-card.bills .value { color: #ffa000; }
+
+.kpi-card.items { border-color: var(--secondary-color); } /* Dùng màu xanh phụ cho khác biệt */
+.kpi-card.items .value { color: var(--secondary-color); }
+
+/* --- Cập nhật cho thẻ nhân sự để nhất quán --- */
+.kpi-card.active-staff { border-color: #4caf50; }
+.kpi-card.active-staff .value { color: #4caf50; }
+/* === 10. TIỆN ÍCH VÀ TINH CHỈNH (UTILITIES & REFINEMENTS) === */
+
+/* Đảm bảo khối điều khiển luôn có bố cục chuẩn */
+.header-with-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+    gap: 15px; /* Khoảng cách giữa tiêu đề và nút */
+    margin-bottom: 0; /* Xóa margin-bottom mặc định nếu có */
+}
+
+.header-with-controls h3 {
+    margin: 0; /* Xóa margin mặc định của thẻ h3 */
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+.header-with-controls div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-with-controls label {
+    font-weight: 500;
+    color: #555;
+}
+
+/* Kiểu chữ in đậm cho các giá trị quan trọng trong bảng */
+td.font-bold {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+/* Căn lề nhất quán cho các ô tiêu đề căn phải */
+.report-table th.text-right, .sales-table th.text-right {
+    text-align: right;
+}
+
+/* Thêm màu chữ mặc định cho các giá trị lợi nhuận/chi phí */
+.profit-value {
+    font-weight: 600;
+    color: var(--profit-color);
+}
+.loss-value {
+    font-weight: 600;
+    color: var(--expense-color);
+}

@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Env, secrets
+.env
+.env.local
+.env.*.local
+
+# DB / build
+database.sqlite
+*.sqlite
+dist/
+build/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# lockfiles (tuỳ ý)
+package-lock.json
+yarn.lock
